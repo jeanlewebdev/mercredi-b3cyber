@@ -24,7 +24,8 @@ services:
     volumes:
       - ./npm/data:/data
       - ./npm/letsencrypt:/etc/letsencrypt
-
+    networks:
+      - rezo
 
   termix:
     image: ghcr.io/lukegus/termix:latest
@@ -36,7 +37,8 @@ services:
       - ./termix/termix-data:/app/data
     environment:
       PORT: "8080"
-
+    networks:
+      - rezo
   beszel:
     image: henrygd/beszel
     container_name: beszel
@@ -45,7 +47,8 @@ services:
 #      - 8090:8090
     volumes:
       - ./beszel_data:/beszel_data
-
+    networks:
+      - rezo
   gotify:
     image: gotify/server
 #    ports:
@@ -54,3 +57,8 @@ services:
       - GOTIFY_DEFAULTUSER_PASS=custom
     volumes:
       - './gotify_data:/app/data'
+    networks:
+      - rezo
+networks:
+  rezo:
+    driver: bridge
